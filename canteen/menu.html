@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Canteen Menu</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+margin:0;
+}
+
+header{
+background:#ff6600;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+padding:30px;
+}
+
+.item{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+button{
+background:#ff6600;
+color:white;
+border:none;
+padding:10px;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#e65c00;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h2>College Canteen Menu</h2>
+<a href="cart.html" style="color:white;">🛒 Cart</a>
+</header>
+
+<div class="menu-grid">
+
+<div class="item">
+<h3>Burger</h3>
+<p>₹50</p>
+<button onclick="addToCart('Burger',50)">Add to Cart</button>
+</div>
+
+<div class="item">
+<h3>Pizza</h3>
+<p>₹120</p>
+<button onclick="addToCart('Pizza',120)">Add to Cart</button>
+</div>
+
+<div class="item">
+<h3>Sandwich</h3>
+<p>₹40</p>
+<button onclick="addToCart('Sandwich',40)">Add to Cart</button>
+</div>
+
+<div class="item">
+<h3>Coffee</h3>
+<p>₹20</p>
+<button onclick="addToCart('Coffee',20)">Add to Cart</button>
+</div>
+
+<div class="item">
+<h3>Tea</h3>
+<p>₹15</p>
+<button onclick="addToCart('Tea',15)">Add to Cart</button>
+</div>
+
+<div class="item">
+<h3>Noodles</h3>
+<p>₹80</p>
+<button onclick="addToCart('Noodles',80)">Add to Cart</button>
+</div>
+
+<div class="item">
+<h3>Fried Rice</h3>
+<p>₹90</p>
+<button onclick="addToCart('Fried Rice',90)">Add to Cart</button>
+</div>
+
+<div class="item">
+<h3>Pasta</h3>
+<p>₹100</p>
+<button onclick="addToCart('Pasta',100)">Add to Cart</button>
+</div>
+
+<div class="item">
+<h3>French Fries</h3>
+<p>₹60</p>
+<button onclick="addToCart('French Fries',60)">Add to Cart</button>
+</div>
+
+</div>
+
+<script>
+
+function addToCart(name,price){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+cart.push({
+name:name,
+price:price
+});
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+alert(name+" added to cart");
+
+}
+
+</script>
+
+</body>
+</html>
